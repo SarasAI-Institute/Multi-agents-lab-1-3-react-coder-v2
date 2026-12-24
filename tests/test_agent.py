@@ -326,6 +326,12 @@ def test_e2e_word_frequency(run_llm):
     if not run_llm:
         pytest.skip("Skipping real-LLM test. Use --run-llm to enable.")
 
+    import chromadb
+    try:
+        chromadb.Client().delete_collection("agent_memory")
+    except Exception:
+        pass
+
     from pathlib import Path
     from tools import WORKSPACE
 

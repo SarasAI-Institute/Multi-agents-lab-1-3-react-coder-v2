@@ -54,6 +54,12 @@ MAX_ITERATIONS = 10   # Hard ceiling on agentic loop iterations.
 SYSTEM_PROMPT = """You are a Coder Agent.  Your job is to complete coding tasks
 by reasoning step-by-step and using the available tools.
 
+## Available tools
+
+- `read_file`: Read a file from the workspace. Arguments: `{{"path": "<relative path>"}}`
+- `write_file`: Write a file in the workspace. Arguments: `{{"path": "<relative path>", "content": "<file contents>"}}`
+- `exec_python`: Execute a Python snippet in a sandboxed subprocess. Arguments: `{{"code": "<python code>"}}`
+
 ## Response format
 
 Every response MUST use EXACTLY one of the two formats below.
@@ -70,6 +76,7 @@ FORMAT B – when the task is complete:
 ## Rules
 
 - Always emit a Thought before every Action or FINAL ANSWER.
+- Emit ONLY ONE Action per response and STOP immediately after Action Input. Never emit FINAL ANSWER in the same response as an Action — wait for the OBSERVATION first.
 - Action Input must be a single-line valid JSON object.
 - Never invent tool results; always wait for the Observation.
 - If a tool returns an ERROR, try to fix the issue rather than repeating

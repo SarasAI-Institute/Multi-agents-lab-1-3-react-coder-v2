@@ -92,9 +92,16 @@ TOOL_SCHEMAS = [
 
 # ── Tool handlers ─────────────────────────────────────────────────────────────
 
+def _resolve_workspace_path(path: str) -> Path:
+    p = Path(path)
+    if p.parts[:1] == (WORKSPACE.name,):
+        p = Path(*p.parts[1:])
+    return WORKSPACE / p
+
+
 def read_file(path: str) -> str:
     """Return file contents or a descriptive error string."""
-    target = WORKSPACE / path
+    target = _resolve_workspace_path(path)
     try:
         return target.read_text(encoding="utf-8")
     except FileNotFoundError:
@@ -105,7 +112,7 @@ def read_file(path: str) -> str:
 
 def write_file(path: str, content: str) -> str:
     """Write content to a file; return a confirmation or error string."""
-    target = WORKSPACE / path
+    target = _resolve_workspace_path(path)
     try:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(content, encoding="utf-8")

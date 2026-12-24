@@ -5,6 +5,8 @@ Saras AI Institute
 
 ---
 
+> **Python version:** Use **Python 3.11–3.13** (Python 3.14+ is not yet supported by all dependencies such as `chromadb`/`onnxruntime`).
+
 ## What you will build
 
 A working ReACT (Reasoning + Acting) agent that solves multi-step coding
